@@ -15,10 +15,11 @@ import com.alibaba.fastjson.JSONObject;
 import neatlogic.framework.auth.core.AuthAction;
 import neatlogic.framework.cmdb.dto.resourcecenter.AccountBaseVo;
 import neatlogic.framework.common.constvalue.ApiParamType;
+import neatlogic.framework.common.util.RC4Util;
 import neatlogic.framework.restful.annotation.*;
 import neatlogic.framework.restful.constvalue.OperationTypeEnum;
 import neatlogic.framework.restful.core.privateapi.PrivateApiComponentBase;
-import neatlogic.framework.tagent.auth.label.TAGENT_BASE;
+import neatlogic.framework.tagent.auth.label.TAGENT_MANAGE;
 import neatlogic.framework.tagent.dao.mapper.TagentMapper;
 import neatlogic.framework.tagent.exception.TagentAccountNotFoundException;
 import org.springframework.stereotype.Service;
@@ -31,7 +32,7 @@ import javax.annotation.Resource;
  */
 
 @Service
-@AuthAction(action = TAGENT_BASE.class)
+@AuthAction(action = TAGENT_MANAGE.class)
 @OperationType(type = OperationTypeEnum.SEARCH)
 public class GetTagentAccountApi extends PrivateApiComponentBase {
 
@@ -66,6 +67,9 @@ public class GetTagentAccountApi extends PrivateApiComponentBase {
         if (accountBaseVo == null) {
             throw new TagentAccountNotFoundException(paramObj.getLong("id"));
         }
-        return accountBaseVo;
+        JSONObject result = JSONObject.parseObject(JSONObject.toJSONString(accountBaseVo));
+        //有tagent管理权限的还是支持查看密码
+        result.put("passwordPlain",RC4Util.decrypt(accountBaseVo.getPasswordPlain()));
+        return result;
     }
 }
