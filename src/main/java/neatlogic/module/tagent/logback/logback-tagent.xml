@@ -33,16 +33,16 @@
         <includeCallerData>true</includeCallerData>
     </appender>
     <!--tagent注册、心跳日志-->
-    <logger name="neatlogic.module.tagent.api.TagentRegisterApi" level="ERROR" additivity="false">
+    <logger name="neatlogic.module.tagent.api.TagentRegisterApi" additivity="false">
         <appender-ref ref="tagentRegisterAndNettyAsyncAppender"/>
     </logger>
-    <logger name="neatlogic.module.tagent.api.TagentInfoUpdateApi" level="ERROR" additivity="false">
+    <logger name="neatlogic.module.tagent.api.TagentInfoUpdateApi" additivity="false">
         <appender-ref ref="tagentRegisterAndNettyAsyncAppender"/>
     </logger>
-    <logger name="neatlogic.module.tagent.api.TagentStatusUpdateApi" level="ERROR" additivity="false">
+    <logger name="neatlogic.module.tagent.api.TagentStatusUpdateApi" additivity="false">
         <appender-ref ref="tagentRegisterAndNettyAsyncAppender"/>
     </logger>
-    <logger name="neatlogic.module.tagent.common.UpdateTagentInfoThread" level="ERROR" additivity="false">
+    <logger name="neatlogic.module.tagent.common.UpdateTagentInfoThread" additivity="false">
         <appender-ref ref="tagentRegisterAndNettyAsyncAppender"/>
     </logger>
 </included>
