@@ -83,7 +83,7 @@ public class UpdateTagentInfoThread {
             } catch (Exception e) {
                 logger.error(e.getMessage(), e);
                 System.out.println("  ✖" + I18nUtils.getStaticMessage("nmtc.updatetagentinfothread.init.mongodbexception", tenantVo.getUuid()));
-                System.exit(1);
+                //System.exit(1);
             }
         }
         Thread t = new Thread(new NeatLogicThread("UPDATE-TAGENT-INFO-MANAGER") {
