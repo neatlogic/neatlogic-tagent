@@ -97,6 +97,7 @@ public class TagentInfoUpdateApi extends PrivateApiComponentBase {
     })
     @Output({})
     @Description(desc = "tagent信息更新接口,用于tagent<->runner心跳更新tagent信息")
+    @ResubmitInterval
     @Override
     public Object myDoService(JSONObject paramObj) throws Exception {
         String message = "";
